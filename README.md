@@ -12,7 +12,7 @@ Part of the Rank & File ("The Nest") FiveM server, built on Qbox. Lua 5.4 resour
 | `fp_launder` | Launder dirty money into clean cash at a hidden spot | - | `ox_inventory`, `ox_lib`, `ox_target`, `qbx_core` |
 | `fp_crimecraft` | Hidden tables in the meth lab and coke lockup: pack weed/coke bricks and assemble untraceable guns. | - | `ox_inventory`, `ox_lib`, `ox_target`, `qbx_core` |
 | `fp_pickpocket` | Rank & File: pickpocket ambient NPCs with a Space-to-grab timing minigame | - | `ox_inventory`, `ox_lib`, `ox_target` |
-| `fp_druglabs` | Meth / coke / crack production with police tip-offs (ps-dispatch) | - | `bob74_ipl`, `ox_inventory`, `ox_lib`, `ox_target`, `qbx_core` |
+| `fp_druglabs` | Meth / coke / crack production with police tip-offs (ps-dispatch). Lab coordinates are blank; set your own in `config.lua`. | - | `bob74_ipl`, `ox_inventory`, `ox_lib`, `ox_target`, `qbx_core` |
 | `fp_blackmarket_tiers` | Rank & File: the Black Market sells better gear as your Hustler and Wheelman levels grow (ox_inventory buy hook) | `/markettiers` | `fp_progression`, `ox_inventory`, `ox_lib` |
 | `fp_weapontint` | fp_weapontint 2026-11-30. Weapon paint tints as ox_inventory items, sold at the Black Market. | - | `ox_inventory`, `ox_lib` |
 

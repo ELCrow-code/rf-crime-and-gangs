@@ -52,16 +52,18 @@ Config.MaxDistance = 3.0
 Config.Labs = {
     meth = {
         label = 'Meth Lab',
-        outside = vec4(-2222.04, 303.99, 174.60, 25.0),   -- Kortz Center hillside service door, Pacific Bluffs
-        inside  = vec4(996.91, -3200.83, -36.39, 270.0),  -- top of the stairs inside the biker meth lab
-        street  = 'Kortz Center, Pacific Bluffs',
+        -- Set your own door coords with /aicoords. Do not copy locations from other scripts.
+        outside = vec4(0.0, 0.0, 0.0, 0.0), -- street door
+        inside  = vec4(0.0, 0.0, 0.0, 0.0), -- where you appear inside the lab
+        street  = 'Meth lab street door',
         blip    = { sprite = 499, colour = 1 },
     },
     coke = {
         label = 'Coke Lockup',
-        outside = vec4(198.16, -1276.92, 29.33, 90.0),    -- warehouse side door, Strawberry
-        inside  = vec4(1088.81, -3187.57, -38.99, 180.0), -- entrance inside the biker cocaine lockup
-        street  = 'Strawberry Ave warehouses, Strawberry',
+        -- Set your own door coords with /aicoords. Do not copy locations from other scripts.
+        outside = vec4(0.0, 0.0, 0.0, 0.0), -- street door
+        inside  = vec4(0.0, 0.0, 0.0, 0.0), -- where you appear inside the lockup
+        street  = 'Coke lockup street door',
         blip    = { sprite = 497, colour = 1 },
     },
 }
@@ -109,7 +111,7 @@ Config.Stations = {
     {
         id = 'meth_cook', lab = 'meth',
         label = 'Cook meth', icon = 'fa-solid fa-fire-burner',
-        coords = vec3(1006.09, -3200.59, -38.52),
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
         inputs = { ephedrine = 2, acetone = 1 },
         outputs = { meth_tray = 1 },
         duration = 30,
@@ -122,7 +124,7 @@ Config.Stations = {
     {
         id = 'meth_bag', lab = 'meth',
         label = 'Break up & bag meth', icon = 'fa-solid fa-hammer',
-        coords = vec3(1014.25, -3194.93, -38.99),
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
         inputs = { meth_tray = 1, empty_weed_bag = 10 },
         outputs = { meth = 10 },
         duration = 15,
@@ -133,7 +135,7 @@ Config.Stations = {
     {
         id = 'coke_process', lab = 'coke',
         label = 'Process coca leaves', icon = 'fa-solid fa-leaf',
-        coords = vec3(1086.20, -3195.30, -39.20),
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
         inputs = { coca_leaf = 5, acetone = 1 },
         outputs = { coke_raw = 1 },
         duration = 25,
@@ -146,7 +148,7 @@ Config.Stations = {
     {
         id = 'coke_bag', lab = 'coke',
         label = 'Cut & bag cocaine', icon = 'fa-solid fa-scale-balanced',
-        coords = vec3(1095.61, -3195.62, -39.13),
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
         inputs = { coke_raw = 1, bakingsoda = 1, empty_weed_bag = 10 },
         outputs = { cokebaggy = 10 },
         duration = 15,
@@ -157,7 +159,7 @@ Config.Stations = {
     {
         id = 'crack_cook', lab = 'coke',
         label = 'Cook crack', icon = 'fa-solid fa-fire',
-        coords = vec3(1093.16, -3195.78, -39.19),
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
         inputs = { cokebaggy = 2, bakingsoda = 1 },
         outputs = { crack_baggy = 3 },
         duration = 20,
@@ -171,8 +173,8 @@ Config.Stations = {
         -- Free ingredients, but security calls it in a lot more often.
         id = 'humane_steal', lab = nil,
         label = 'Steal lab chemicals', icon = 'fa-solid fa-biohazard',
-        coords = vec3(3559.86, 3673.90, 28.13),
-        street = 'Humane Labs loading dock',
+        coords = vec3(0.0, 0.0, 0.0), -- set with /aicoords
+        street = 'Chemical theft spot',
         inputs = {},
         randomOutputs = { ephedrine = { 2, 4 }, acetone = { 0, 2 } },
         duration = 20,
