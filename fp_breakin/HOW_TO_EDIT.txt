@@ -1,0 +1,25 @@
+fp_breakin (Rank & File) - FiveM Project
+========================================
+Break into a locked home with an Expert Lockpick. Needs Hustler level 4 (fp_progression).
+
+How it works
+  1. Stand at a home's front door with an expert_lockpick. A "Pick lock (Expert Lockpick)" target shows up.
+  2. The server checks: you have the pick, Hustler level, you are not the owner or a keyholder, the door is locked,
+     you are close to it, you are not on cooldown, the home is not in the "just robbed" window.
+  3. You get an ox_lib skill check. Pass = the door opens (walk-in houses: it unlocks for Config.UnlockSeconds, then locks again;
+     teleport houses: you are let in). Fail = the pick may snap.
+  4. Police get a dispatch call (fp_dispatch_bridge, falls back to police:server:policeAlert). The owner is told if online.
+     Every attempt is printed to the server console and sent to ox_lib's logger.
+
+Protected: starter apartments (price 0) and player businesses (Rockford Plaza, Burger Shot). See Config.AllowApartments / ExcludeInteriors.
+
+Business doors: server/business_doors.lua lets the owner and "staff" of a business lock/unlock its doors from the door itself.
+
+Needs (not in this resource)
+  * ox_inventory item `expert_lockpick` (ox_inventory/expert_lockpick_item.lua + expert_lockpick.png in web/images)
+  * Black Market stock (shops.lua) and tier (fp_blackmarket_tiers config): see INSTALL_NOTES.txt
+  * qbx_properties: export ForceEnter + the lock event (INSTALL_NOTES.txt)
+  * nest_physdoors: export GetPropertyDoors (INSTALL_NOTES.txt). Without it fp_breakin uses Config.FallbackDoors.
+
+Admin test: give yourself the item (ox_inventory) and run `progressset <id> HUSTLER 4`.
+After a config change: restart fp_breakin.

@@ -1,6 +1,6 @@
 # Rank & File: crime, gangs and the black market
 
-AI-driven crime events, player gangs with XP and missions, money laundering, drug labs, crime crafting, pickpocketing, tiered black market and weapon tints.
+AI-driven crime events, home break-ins, player gangs with XP and missions, money laundering, drug labs, crime crafting, pickpocketing, tiered black market and weapon tints.
 
 Part of the Rank & File ("The Nest") FiveM server, built on Qbox. Lua 5.4 resources using ox_lib, ox_inventory, ox_target, oxmysql and qbx_core.
 
@@ -14,6 +14,7 @@ Part of the Rank & File ("The Nest") FiveM server, built on Qbox. Lua 5.4 resour
 | `fp_pickpocket` | Rank & File: pickpocket ambient NPCs with a Space-to-grab timing minigame | - | `ox_inventory`, `ox_lib`, `ox_target` |
 | `fp_druglabs` | Meth / coke / crack production with police tip-offs (ps-dispatch). Lab coordinates are blank; set your own in `config.lua`. | - | `bob74_ipl`, `ox_inventory`, `ox_lib`, `ox_target`, `qbx_core` |
 | `fp_blackmarket_tiers` | Rank & File: the Black Market sells better gear as your Hustler and Wheelman levels grow (ox_inventory buy hook) | `/markettiers` | `fp_progression`, `ox_inventory`, `ox_lib` |
+| `fp_breakin` | Break into locked homes with an Expert Lockpick (Hustler level 4): skill check, snap chance, police dispatch, logs. Also lets business owners lock their own doors. | - | `ox_inventory`, `ox_lib`, `ox_target`, `ox_doorlock`, `qbx_core` |
 | `fp_weapontint` | fp_weapontint 2026-11-30. Weapon paint tints as ox_inventory items, sold at the Black Market. | - | `ox_inventory`, `ox_lib` |
 
 ## Install

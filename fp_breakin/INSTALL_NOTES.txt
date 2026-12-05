@@ -1,0 +1,25 @@
+Small edits outside this resource (all marked "-- FiveM Project")
+================================================================
+
+1) ox_inventory data/items.lua  - see ox_inventory/expert_lockpick_item.lua, copy the icon to ox_inventory/web/images/
+2) ox_inventory data/shops.lua, Black Market inventory:
+     { name = 'expert_lockpick', price = 3500 },
+3) fp_blackmarket_tiers config.lua, Config.Tiers (Hustler level 4):
+     { track = 'HUSTLER', level = 4,  items = { 'thermite', 'trojan_usb', 'at_grip', 'expert_lockpick' } },
+4) qbx_properties server/property.lua
+   a) after the GetEnteredProperty export:
+        exports('ForceEnter', function(playerSource, propertyId)
+            EnterProperty(playerSource, propertyId, false)
+        end)
+   b) in the toggleLock event, after the Notify line:
+        TriggerEvent('fp_breakin:propertyLockChanged', propertyId, newLocked)
+      (and allow keyholders: use hasAccess(player.PlayerData.citizenid, propertyId) instead of an owner-only check)
+5) nest_physdoors server.lua (door list export):
+     exports('GetPropertyDoors', function()
+         local out = {}
+         for _, d in ipairs(Config.Doors) do
+             out[#out + 1] = { name = d.name, propertyId = d.propertyId, enabled = d.enabled }
+         end
+         return out
+     end)
+6) server.cfg:  ensure fp_breakin   (after ox_lib, ox_target, ox_inventory, ox_doorlock, qbx_core, fp_progression)

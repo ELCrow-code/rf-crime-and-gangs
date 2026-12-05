@@ -52,7 +52,8 @@ Config.Tiers = {
         'weapon_tint_green', 'weapon_tint_pink', 'weapon_tint_army', 'weapon_tint_lspd', 'weapon_tint_orange',
     } },
 
-    { track = 'HUSTLER', level = 4,  items = { 'thermite', 'trojan_usb', 'at_grip' } },
+    -- expert_lockpick = the home break-in tool (fp_breakin), Hustler level 4
+    { track = 'HUSTLER', level = 4,  items = { 'thermite', 'trojan_usb', 'at_grip', 'expert_lockpick' } },
     { track = 'HUSTLER', level = 4,  prefix = 'at_skin_', maxPrice = 2500, label = 'Weapon finishes ($2,500 range)' },
 
     { track = 'HUSTLER', level = 5,  items = { 'WEAPON_VINTAGEPISTOL', 'WEAPON_SAWNOFFSHOTGUN', 'at_clip_extended_smg' } },
