@@ -1,0 +1,129 @@
+How to edit gangs (fp_gangs) and the Gang phone app
+===================================================
+
+Players start their own gangs, invite members, and earn gang XP from
+criminal work. As the gang levels up, criminal cash payouts get a bonus.
+
+The Gang app on the phone (open the phone with M or /phone, then tap
+Gang) shows the gang's level and a progress bar, the player's rank,
+and a member list with online status. Bosses can invite, kick, promote,
+demote, and transfer leadership from the app.
+
+You can change the price, XP, levels, and payout bonuses in:
+
+    resources/[fp]/fp_gangs/config.lua
+
+That file has comments explaining every setting. After you save it,
+Restart the server (or Restart fp_gangs from txAdmin) for the new
+numbers to take effect. Gangs that already exist, and XP they have
+already earned, are kept.
+
+
+How players use it
+------------------
+    /creategang [name]   Start a gang. Default cost is $10,000 cash.
+                         The person who starts it becomes the Boss.
+    /ganginvite [id]     Boss: invite a player by their server ID.
+    /gangaccept          Accept an invite (or /gangdeny to decline).
+    /gangkick [id]       Boss: kick a member.
+    /gangpromote [id]    Boss: promote one rank (up to Shot Caller).
+    /gangdemote [id]     Boss: demote one rank.
+    /gangleader [id]     Boss: make that member the new Boss. You
+                         become Shot Caller.
+    /gangleave           Leave the gang. A Boss of a player-made gang
+                         has to transfer leadership or disband first
+                         if other members are still in it.
+    /gangdisband         Boss: delete a gang you created. Built-in
+                         gangs (Ballas, Families, and the rest) cannot
+                         be disbanded.
+    /gang                Already on the server: shows your gang and
+                         rank. This command is not changed.
+    /setgang             Admin command. Not changed. You can still
+                         put a player in Ballas, Families, or a
+                         player-made gang (use the short id, all
+                         lower case, e.g. /setgang 12 thekings 3).
+    /makegang [name]     Admin: start a gang for yourself at no cost.
+
+The same actions are in the Gang phone app. Police and EMS cannot
+start or join a gang through these commands or the app (you can
+still use /setgang). That list is Config.BlockedJobs.
+
+
+XP, levels, and payout bonuses
+------------------------------
+The gang as a whole earns XP (this is not the personal rank XP that
+/xp shows — that is fp_leveling and is unchanged).
+
+Default levels (all of these are in config.lua):
+
+    Level 1   0 XP      no bonus
+    Level 2   200 XP    +5%
+    Level 3   500 XP    +10%
+    Level 4   900 XP    +15%
+    Level 5   1,500 XP  +20%
+    Level 6   2,300 XP  +25%
+    Level 7   3,300 XP  +30%
+    Level 8   4,600 XP  +35%
+    Level 9   6,200 XP  +40%
+    Level 10  8,000 XP  +50% (max)
+
+Default XP for each action (the gang gets this when a member does it):
+
+    Street drug sale          8
+    Drug delivery            20
+    Drug lab work            12
+    Store register           10
+    Store safe               25
+    House robbery loot/item  10
+    Opening a bank           30
+    Bank locker              20
+    Jewelry cabinet          15
+    Jewelry hack             20
+    Truck loot               25
+    Weed harvest             15
+    Scrapping a vehicle      15
+    Laundering money         10
+
+The payout bonus only applies to criminal CASH (or bank) payouts:
+street drug sales, drug deliveries, store registers, store safes, and
+laundering. The original payout is unchanged; the bonus is added on
+top. Weed harvests, scrapping, and heists that pay in items still
+give the gang XP, but those item rewards are not multiplied.
+
+Example: a $1,000 drug sale at level 4 (+15%) pays $1,000 as usual,
+then adds a $150 gang bonus, for $1,150 total.
+
+Built-in gangs (Ballas, Families, Vagos, Cartel, Triads, The Lost MC)
+also earn this XP and the payout bonus. Players do not "create" them.
+
+
+What you should not do
+----------------------
+- Do not delete or hide the built-in gangs in
+  resources/[qbx]/qbx_core/shared/gangs.lua. This resource never
+  writes to that file.
+- Do not delete the admin /setgang command.
+- Do not rename the resource folder (fp_gangs) or the phone app
+  folder (npwd_fp_gangs). The phone looks the app up by that name.
+- Do not edit the minified files inside
+  resources/[npwd-apps]/npwd_fp_gangs/web/dist by hand.
+
+
+If you only want to change Gang app colors or labels
+----------------------------------------------------
+The easy place is the source (look for backgroundColor in
+npwd.config.ts, and the red color in src/app.theme.tsx). After you
+change those, someone has to rebuild:
+
+    cd npwd_fp_gangs
+    pnpm install
+    pnpm build
+
+Then copy the new web/dist folder onto the server and run (or Restart):
+
+    ensure npwd_fp_gangs
+    restart npwd
+
+The apps list in resources/[npwd]/npwd/config.json must keep
+"npwd_fp_gangs" in the "apps" array, and npwd_fp_gangs must start
+BEFORE npwd (it already does, because it sits in [npwd-apps]).

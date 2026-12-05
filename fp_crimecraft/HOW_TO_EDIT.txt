@@ -1,0 +1,15 @@
+fp_crimecraft
+=============
+Hidden crafting tables inside the existing meth lab and coke lockup
+(the same interiors fp_druglabs already uses). Players walk in through
+those lab doors, then use Left Alt on the table.
+
+Edit config.lua to move a table or change a recipe. After you save:
+
+  ensure fp_crimecraft
+
+A full server restart also applies the change.
+
+Recipes only use items that already exist (or weapon_parts, which is
+sold at the Black Market). Durations are in milliseconds; keep them
+short. Set gangXP to a key from fp_gangs Config.XP, or false for none.
